@@ -364,3 +364,104 @@
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Contact Page — Live Futuristic Neon-Green Background
+   ========================================================================== */
+
+@keyframes contactAuroraOne {
+  0%,
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+    opacity: 0.82;
+  }
+}
+
+@keyframes contactAuroraTwo {
+  0%,
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.06);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(-10%, -5%, 0) scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+@keyframes contactAuroraThree {
+  0%,
+  100% {
+    transform: translate3d(0%, 4%, 0) rotate(0deg) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(4%, -8%, 0) rotate(6deg) scale(1.08);
+    opacity: 0.6;
+  }
+}
+
+@keyframes contactGridDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes contactFormAmbient {
+  0%,
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-48%, -52%, 0) scale(1.14);
+    opacity: 0.72;
+  }
+}
+
+.contact-aurora-1 {
+  animation: contactAuroraOne 18s ease-in-out infinite;
+}
+
+.contact-aurora-2 {
+  animation: contactAuroraTwo 23s ease-in-out infinite;
+}
+
+.contact-aurora-3 {
+  animation: contactAuroraThree 28s ease-in-out infinite;
+}
+
+.contact-grid-layer {
+  background-image:
+    linear-gradient(to right, rgba(57, 255, 20, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 255, 20, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: contactGridDrift 22s linear infinite;
+}
+
+.contact-form-ambient {
+  animation: contactFormAmbient 9s ease-in-out infinite;
+}
+
+.contact-neon-heading-glow {
+  text-shadow:
+    0 0 22px rgba(57, 255, 20, 0.45),
+    0 0 54px rgba(57, 255, 20, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-aurora-1,
+  .contact-aurora-2,
+  .contact-aurora-3,
+  .contact-grid-layer,
+  .contact-form-ambient {
+    animation: none !important;
+  }
+}

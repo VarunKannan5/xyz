@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { SITE } from '../data/site';
 import type { Theme } from '../hooks/useTheme';
 import type { AppRoute } from '../hooks/useRoute';
 
-const NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'Work', href: '/work' },
-  { label: 'Services', href: '/#services' },
-  { label: 'Team', href: '/team' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/#contact' },
+const NAV_LINKS: { label: string; href: string; route: AppRoute }[] = [
+  { label: 'Home', href: '/', route: '/' },
+  { label: 'Work', href: '/work', route: '/work' },
+  { label: 'Services', href: '/services', route: '/services' },
+  { label: 'Team', href: '/team', route: '/team' },
+  { label: 'About', href: '/about', route: '/about' },
+  { label: 'Contact', href: '/contact', route: '/contact' },
 ];
 
 interface NavbarProps {
@@ -47,14 +47,6 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
     setMenuOpen(false);
   }, [pathname, hash]);
 
-  const isLinkActive = (to: string) => {
-    if (to === '/services') return pathname === '/services';
-    if (to === '/start-project') return pathname === '/start-project';
-    if (to === '/') return pathname === '/' && !hash;
-    if (to.startsWith('/#')) return pathname === '/' && hash === to.slice(1);
-    return false;
-  };
-
   return (
     <header
       className="sticky top-0 z-40 w-full border-b backdrop-blur-md transition-colors duration-300"
@@ -87,16 +79,12 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
           <span className="hidden font-normal text-[var(--ink-subtle)] sm:inline">
             {SITE.wordmarkSuffix}
           </span>
-        </Link>
+        </a>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary">
           {NAV_LINKS.map((link) => {
-            const isActive =
-              (link.href === '/' && currentRoute === '/') ||
-              (link.href === '/work' && currentRoute === '/work') ||
-              (link.href === '/team' && currentRoute === '/team') ||
-              (link.href === '/about' && currentRoute === '/about');
+            const isActive = currentRoute === link.route;
             return (
               <a
                 key={link.href}
@@ -105,6 +93,7 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
                   e.preventDefault();
                   onNavigate(link.href);
                 }}
+                aria-current={isActive ? 'page' : undefined}
                 className={`text-[13.5px] font-medium transition-colors duration-200 hover:text-[var(--accent-text)] ${
                   isActive
                     ? 'text-[var(--accent-text)] underline decoration-[var(--neon-green)] decoration-2 underline-offset-8'
@@ -143,16 +132,16 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
           </button>
 
           <a
-            href="/#contact"
+            href="/start-project"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/#contact');
+              onNavigate('/start-project');
             }}
             className="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium"
           >
             <span>Start a project</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Controls */}
@@ -207,23 +196,23 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
                 >
                   <span>{link.label}</span>
                   <span className="font-mono text-xs text-[var(--accent-text)]">0{idx + 1}</span>
-                </Link>
+                </a>
               ))}
             </nav>
 
             <div className="mt-10 space-y-4">
               <a
-                href="/#contact"
+                href="/start-project"
                 onClick={(e) => {
                   e.preventDefault();
                   setMenuOpen(false);
-                  onNavigate('/#contact');
+                  onNavigate('/start-project');
                 }}
                 className="btn-primary flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium"
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              </a>
               <p className="text-center font-mono text-xs text-[var(--ink-subtle)]">
                 {SITE.availability} · {SITE.location}
               </p>

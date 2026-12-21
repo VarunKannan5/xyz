@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '../data/site';
@@ -225,17 +224,17 @@ export function CaseStudyModal({
                   </p>
                 </div>
                 <a
-                  href="/#contact"
+                  href="/contact"
                   onClick={(e) => {
                     e.preventDefault();
                     onClose();
-                    onNavigateRoute('/#contact');
+                    onNavigateRoute('/contact');
                   }}
                   className="btn-primary inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-[13px] font-medium"
                 >
                   <span>Discuss your project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
+                </a>
               </div>
             </div>
 

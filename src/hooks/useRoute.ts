@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type AppRoute = '/' | '/work' | '/team' | '/about';
+export type AppRoute = '/' | '/work' | '/services' | '/team' | '/about' | '/start-project' | '/contact';
 
 function normalizePath(pathname: string): AppRoute {
   if (pathname.startsWith('/work')) return '/work';
+  if (pathname.startsWith('/services')) return '/services';
   if (pathname.startsWith('/team')) return '/team';
   if (pathname.startsWith('/about')) return '/about';
+  if (pathname.startsWith('/start-project')) return '/start-project';
+  if (pathname.startsWith('/contact')) return '/contact';
   return '/';
 }
 

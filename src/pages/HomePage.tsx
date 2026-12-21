@@ -6,15 +6,16 @@ import type { CaseStudy } from '../data/site';
 
 interface HomePageProps {
   onSelectProject: (study: CaseStudy) => void;
+  onNavigate: (to: string) => void;
 }
 
-export function HomePage({ onSelectProject }: HomePageProps) {
+export function HomePage({ onSelectProject, onNavigate }: HomePageProps) {
   return (
     <>
-      <Hero />
-      <WorkSection onSelectProject={onSelectProject} />
+      <Hero onNavigate={onNavigate} onSelectProject={onSelectProject} />
+      <WorkSection onSelectProject={onSelectProject} onNavigate={onNavigate} />
       <ServicesSection />
-      <AboutSection />
+      <AboutSection onNavigate={onNavigate} />
     </>
   );
 }

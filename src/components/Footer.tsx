@@ -1,4 +1,3 @@
-import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { SITE } from '../data/site';
 
@@ -8,12 +7,6 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
-  const { pathname } = useLocation();
-  const isServicesPage = pathname === '/services';
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="border-t border-[var(--border-line)] bg-[var(--bg-page)] py-14 sm:py-16">
@@ -53,10 +46,10 @@ export function Footer({ onNavigate }: FooterProps) {
               Work
             </a>
             <a
-              href="/#services"
+              href="/services"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/#services');
+                onNavigate('/services');
               }}
               className="transition-colors hover:text-[var(--accent-text)]"
             >
@@ -83,15 +76,15 @@ export function Footer({ onNavigate }: FooterProps) {
               About
             </a>
             <a
-              href="/#contact"
+              href="/contact"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/#contact');
+                onNavigate('/contact');
               }}
               className="transition-colors hover:text-[var(--accent-text)]"
             >
               Contact
-            </Link>
+            </a>
           </div>
         </div>
 
