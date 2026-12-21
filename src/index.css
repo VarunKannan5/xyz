@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Expose user neon palette tokens */
+  --color-neon-green: #39ff14;
+  --color-glow-green: #7cff00;
+  --color-dark-green: #008f11;
+}
+
+:root {
+  --neon-green: #39ff14;
+  --glow-green: #7cff00;
+  --dark-green: #008f11;
+  --background: #faf9f6;
+  --text-white: #ffffff;
+
+  /* Semantic Light Editorial Tokens */
+  --bg-page: #faf9f6;
+  --bg-soft: #f2f0ea;
+  --bg-soft-tint: rgba(242, 240, 234, 0.45);
+  --bg-contact-tint: rgba(242, 240, 234, 0.55);
+  --bg-card: #ffffff;
+  --bg-card-soft: rgba(255, 255, 255, 0.72);
+  --bg-header-scroll: rgba(250, 249, 246, 0.9);
+  --bg-overlay: rgba(250, 249, 246, 0.92);
+  --bg-backdrop: rgba(17, 17, 16, 0.45);
+
+  --border-line: #e5e2da;
+  --border-strong: #d7d3c9;
+
+  --ink-primary: #111110;
+  --ink-body: #353430;
+  --ink-muted: #5c5a54;
+  --ink-subtle: #8a867c;
+  --placeholder: #b4b0a6;
+
+  --accent-text: #118c00;
+  --accent-chip-bg: rgba(57, 255, 20, 0.25);
+  --accent-chip-border: rgba(57, 255, 20, 0.45);
+  --accent-chip-text: #111110;
+  --accent-btn-bg: #111110;
+  --accent-btn-text: #faf9f6;
+  --accent-btn-hover-bg: #39ff14;
+  --accent-btn-hover-text: #111110;
+  --accent-glow-shadow: 0 0 0 rgba(57, 255, 20, 0);
+  --dot-ring: rgba(17, 17, 16, 0.2);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --neon-green: #39ff14;
+  --glow-green: #7cff00;
+  --dark-green: #008f11;
+  --background: #050505;
+  --text-white: #ffffff;
+
+  /* Semantic Dark Neon Tokens */
+  --bg-page: var(--background);
+  --bg-soft: #0c120c;
+  --bg-soft-tint: #090d09;
+  --bg-contact-tint: #080b08;
+  --bg-card: #0e130e;
+  --bg-card-soft: rgba(14, 19, 14, 0.88);
+  --bg-header-scroll: rgba(5, 5, 5, 0.88);
+  --bg-overlay: rgba(5, 5, 5, 0.88);
+  --bg-backdrop: rgba(0, 0, 0, 0.76);
+
+  --border-line: #182b18;
+  --border-strong: #008f11;
+
+  --ink-primary: var(--text-white);
+  --ink-body: #e5ece5;
+  --ink-muted: #a6b7a6;
+  --ink-subtle: #789078;
+  --placeholder: #506650;
+
+  --accent-text: var(--neon-green);
+  --accent-chip-bg: rgba(0, 143, 17, 0.28);
+  --accent-chip-border: var(--dark-green);
+  --accent-chip-text: var(--glow-green);
+  --accent-btn-bg: var(--neon-green);
+  --accent-btn-text: #050505;
+  --accent-btn-hover-bg: var(--glow-green);
+  --accent-btn-hover-text: #050505;
+  --accent-glow-shadow: 0 0 22px rgba(57, 255, 20, 0.35);
+  --dot-ring: rgba(124, 255, 0, 0.35);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  ::selection {
+    background-color: var(--neon-green);
+    color: #050505;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial marker highlight in light mode; glowing neon text in dark mode */
+.hero-highlight {
+  display: inline-block;
+  border-radius: 2px;
+  background-color: var(--neon-green);
+  color: #111110;
+  padding: 0 0.625rem 0.125rem;
+  line-height: 0.98;
+}
+
+[data-theme="dark"] .hero-highlight {
+  background-color: transparent;
+  color: var(--neon-green);
+  padding: 0 0.18rem 0 0;
+  text-shadow:
+    0 0 18px rgba(57, 255, 20, 0.55),
+    0 0 42px rgba(124, 255, 0, 0.25);
+}
+
+/* Primary action button adapting across light editorial and dark neon themes */
+.btn-primary {
+  background-color: var(--accent-btn-bg);
+  color: var(--accent-btn-text);
+  border: 1px solid var(--accent-btn-bg);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-btn-hover-bg);
+  border-color: var(--accent-btn-hover-bg);
+  color: var(--accent-btn-hover-text);
+  box-shadow: var(--accent-glow-shadow);
+}
+
+[data-theme="dark"] .neon-dot-glow {
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.85), 0 0 20px rgba(124, 255, 0, 0.4);
+}
