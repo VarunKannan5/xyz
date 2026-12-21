@@ -17,10 +17,11 @@
     <script>
       try {
         var saved = localStorage.getItem('kestrel-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) {}
+        var initialTheme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', initialTheme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     </script>
   </head>
   <body class="antialiased">

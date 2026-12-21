@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '../data/site';
@@ -217,14 +218,14 @@ export function CaseStudyModal({ study, onClose, onNavigate }: CaseStudyModalPro
                     We can share deeper architecture notes on a quick call.
                   </p>
                 </div>
-                <a
-                  href="#contact"
+                <Link
+                  to="/start-project"
                   onClick={onClose}
                   className="btn-primary inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-[13px] font-medium"
                 >
                   <span>Discuss your project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </Link>
               </div>
             </div>
 

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { SITE } from '../data/site';
@@ -59,13 +60,13 @@ export function Hero() {
         </p>
 
         <div className="flex flex-wrap items-center gap-3.5">
-          <a
-            href="#contact"
+          <Link
+            to="/start-project"
             className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-medium"
           >
             <span>{SITE.hero.primaryCta}</span>
             <ArrowUpRight className="h-4 w-4" />
-          </a>
+          </Link>
 
           <a
             href="#work"

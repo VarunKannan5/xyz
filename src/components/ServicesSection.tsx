@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Minus, Plus } from 'lucide-react';
+import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { SITE } from '../data/site';
 
 export function ServicesSection() {
@@ -23,9 +24,18 @@ export function ServicesSection() {
               {SITE.services.title}
             </h2>
           </div>
-          <p className="text-[15.5px] leading-[1.65] text-[var(--ink-muted)] lg:col-span-5">
-            {SITE.services.subtitle}
-          </p>
+          <div className="space-y-4 lg:col-span-5">
+            <p className="text-[15.5px] leading-[1.65] text-[var(--ink-muted)]">
+              {SITE.services.subtitle}
+            </p>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card-soft)] px-4 py-2 text-[12.5px] font-medium text-[var(--ink-primary)] transition-all duration-200 hover:border-[var(--neon-green)] hover:text-[var(--accent-text)]"
+            >
+              <span>Explore dedicated Services Page</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Hairline Service Rows */}
