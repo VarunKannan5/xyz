@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { SITE } from '../data/site';
 
@@ -7,6 +8,12 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
+  const { pathname } = useLocation();
+  const isServicesPage = pathname === '/services';
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <footer className="border-t border-[var(--border-line)] bg-[var(--bg-page)] py-14 sm:py-16">
@@ -18,7 +25,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             <a
               href={`mailto:${SITE.email}`}
-              className="mt-3 inline-block rounded-[2px] font-editorial text-[clamp(2.2rem,5vw,3.6rem)] italic leading-none text-[var(--ink-primary)] transition-all hover:bg-[var(--neon-green)] hover:px-2 hover:text-[#050505]"
+              className="mt-3 inline-block rounded-[2px] font-editorial text-[clamp(2.2rem,5vw,3.6rem)] italic leading-none text-[var(--ink-primary)] transition-all hover:bg-[#39FF14] hover:px-2 hover:text-[#050505]"
             >
               {SITE.email}
             </a>
@@ -84,7 +91,7 @@ export function Footer({ onNavigate }: FooterProps) {
               className="transition-colors hover:text-[var(--accent-text)]"
             >
               Contact
-            </a>
+            </Link>
           </div>
         </div>
 

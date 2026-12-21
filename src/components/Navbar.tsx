@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { SITE } from '../data/site';
@@ -24,6 +25,8 @@ interface NavbarProps {
 export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+  const isServicesPage = pathname === '/services';
   const isDark = theme === 'dark';
 
   useEffect(() => {
@@ -40,12 +43,28 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname, hash]);
+
+  const isLinkActive = (to: string) => {
+    if (to === '/services') return pathname === '/services';
+    if (to === '/start-project') return pathname === '/start-project';
+    if (to === '/') return pathname === '/' && !hash;
+    if (to.startsWith('/#')) return pathname === '/' && hash === to.slice(1);
+    return false;
+  };
+
   return (
     <header
       className="sticky top-0 z-40 w-full border-b backdrop-blur-md transition-colors duration-300"
       style={{
-        backgroundColor: scrolled ? 'var(--bg-header-scroll)' : 'var(--bg-page)',
-        borderColor: scrolled ? 'var(--border-line)' : 'transparent',
+        backgroundColor: scrolled
+          ? 'var(--bg-header-scroll)'
+          : isServicesPage
+            ? 'var(--bg-overlay)'
+            : 'var(--bg-page)',
+        borderColor: scrolled || isServicesPage ? 'var(--border-line)' : 'transparent',
       }}
     >
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
@@ -68,7 +87,7 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
           <span className="hidden font-normal text-[var(--ink-subtle)] sm:inline">
             {SITE.wordmarkSuffix}
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary">
@@ -103,9 +122,9 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark neon theme'}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={isDark}
-            title={isDark ? 'Light theme' : 'Dark neon theme'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-line)] bg-[var(--bg-card-soft)] px-3.5 text-[12px] font-medium text-[var(--ink-primary)] transition-all duration-200 hover:border-[var(--neon-green)] hover:text-[var(--accent-text)]"
           >
             {isDark ? (
@@ -133,7 +152,7 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
           >
             <span>Start a project</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Controls */}
@@ -141,7 +160,7 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark neon theme'}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={isDark}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-line)] bg-[var(--bg-card-soft)] text-[var(--ink-primary)] transition-colors hover:border-[var(--neon-green)]"
           >
@@ -188,7 +207,7 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
                 >
                   <span>{link.label}</span>
                   <span className="font-mono text-xs text-[var(--accent-text)]">0{idx + 1}</span>
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -204,7 +223,7 @@ export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: Navba
               >
                 <span>Start a project</span>
                 <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </Link>
               <p className="text-center font-mono text-xs text-[var(--ink-subtle)]">
                 {SITE.availability} · {SITE.location}
               </p>

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '../data/site';
@@ -234,7 +235,7 @@ export function CaseStudyModal({
                 >
                   <span>Discuss your project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </Link>
               </div>
             </div>
 
