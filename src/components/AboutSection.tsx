@@ -1,15 +1,20 @@
+import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { SITE } from '../data/site';
 
+interface AboutSectionProps {
+  onNavigate: (to: string) => void;
+}
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function AboutSection() {
+export function AboutSection({ onNavigate }: AboutSectionProps) {
   return (
     <section
       id="about"
       className="scroll-mt-20 border-t border-[var(--border-line)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Studio Story + Photo */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-5">
@@ -25,6 +30,18 @@ export function AboutSection() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/about');
+              }}
+              className="mt-6 inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[var(--accent-text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--neon-green)]"
+            >
+              <span>Read our full story</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
 
           <motion.div
@@ -74,9 +91,17 @@ export function AboutSection() {
                 The people building your product.
               </h3>
             </div>
-            <p className="font-mono text-[11.5px] text-[var(--ink-subtle)]">
-              Senior team · Remote-first across time zones
-            </p>
+            <a
+              href="/team"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/team');
+              }}
+              className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[var(--accent-text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--neon-green)]"
+            >
+              <span>Meet the full team</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

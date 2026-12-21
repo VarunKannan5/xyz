@@ -5,11 +5,12 @@ import { CASE_STUDIES, DISCIPLINES, SITE, type CaseStudy, type Discipline } from
 
 interface WorkSectionProps {
   onSelectProject: (study: CaseStudy) => void;
+  onNavigate: (to: string) => void;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function WorkSection({ onSelectProject }: WorkSectionProps) {
+export function WorkSection({ onSelectProject, onNavigate }: WorkSectionProps) {
   const [activeDiscipline, setActiveDiscipline] = useState<Discipline>('All');
 
   const filtered = useMemo(() => {
@@ -22,7 +23,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
       id="work"
       className="scroll-mt-20 border-t border-[var(--border-line)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">
@@ -35,6 +36,17 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             <p className="mt-4 text-[15.5px] leading-[1.65] text-[var(--ink-muted)]">
               {SITE.work.subtitle}
             </p>
+            <a
+              href="/work"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/work');
+              }}
+              className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[var(--accent-text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--neon-green)]"
+            >
+              <span>Explore full archive</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
 
           {/* Discipline Filters */}

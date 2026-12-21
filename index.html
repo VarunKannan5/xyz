@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kestrel — Software &amp; Product Studio</title>
+    <title>XYZ — Software &amp; Product Studio</title>
     <meta
       name="description"
       content="An independent software, product design, and engineering studio crafting durable digital products for ambitious teams."
@@ -16,12 +16,11 @@
     />
     <script>
       try {
-        var saved = localStorage.getItem('kestrel-theme');
-        var initialTheme = saved === 'light' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', initialTheme);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
+        var saved = localStorage.getItem('xyz-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
     </script>
   </head>
   <body class="antialiased">

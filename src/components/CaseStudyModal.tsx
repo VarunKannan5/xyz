@@ -8,9 +8,15 @@ interface CaseStudyModalProps {
   study: CaseStudy | null;
   onClose: () => void;
   onNavigate: (study: CaseStudy) => void;
+  onNavigateRoute: (to: string) => void;
 }
 
-export function CaseStudyModal({ study, onClose, onNavigate }: CaseStudyModalProps) {
+export function CaseStudyModal({
+  study,
+  onClose,
+  onNavigate,
+  onNavigateRoute,
+}: CaseStudyModalProps) {
   useEffect(() => {
     if (!study) return;
 
@@ -218,9 +224,13 @@ export function CaseStudyModal({ study, onClose, onNavigate }: CaseStudyModalPro
                     We can share deeper architecture notes on a quick call.
                   </p>
                 </div>
-                <Link
-                  to="/start-project"
-                  onClick={onClose}
+                <a
+                  href="/#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    onNavigateRoute('/#contact');
+                  }}
                   className="btn-primary inline-flex shrink-0 items-center gap-1.5 rounded-full px-5 py-2.5 text-[13px] font-medium"
                 >
                   <span>Discuss your project</span>

@@ -2,7 +2,7 @@ import { createContext, createElement, useContext, useEffect, useState, type Rea
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'kestrel-theme';
+const STORAGE_KEY = 'xyz-theme';
 
 interface ThemeContextValue {
   theme: Theme;

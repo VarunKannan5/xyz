@@ -4,10 +4,11 @@ import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CaseStudyModal } from './components/CaseStudyModal';
-import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { StartProjectPage } from './pages/StartProjectPage';
-import { ThemeProvider, useTheme } from './hooks/useTheme';
+import { WorkPage } from './pages/WorkPage';
+import { TeamPage } from './pages/TeamPage';
+import { AboutPage } from './pages/AboutPage';
+import { useTheme } from './hooks/useTheme';
+import { useRoute } from './hooks/useRoute';
 import type { CaseStudy } from './data/site';
 
 function ScrollManager() {
@@ -34,37 +35,51 @@ function ScrollManager() {
 function AppShell() {
   const [selectedProject, setSelectedProject] = useState<CaseStudy | null>(null);
   const { theme, toggleTheme } = useTheme();
+  const { route, navigate } = useRoute();
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--ink-primary)] transition-colors duration-300">
-      <ScrollManager />
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
-      <main>
-        <Routes>
-          <Route path="/" element={<HomePage onSelectProject={setSelectedProject} />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/start-project" element={<StartProjectPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-      <Footer />
-      <CaseStudyModal
-        study={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onNavigate={setSelectedProject}
-      />
-    </div>
-  );
-}
-
-export function App() {
-  return (
-    <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter>
-          <AppShell />
-        </BrowserRouter>
-      </MotionConfig>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[var(--bg-page)] text-[var(--ink-primary)] transition-colors duration-300">
+        <Navbar
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          currentRoute={route}
+          onNavigate={navigate}
+        />
+        <main>
+          {route === '/work' ? (
+            <WorkPage
+              onSelectProject={setSelectedProject}
+              onNavigate={navigate}
+            />
+          ) : route === '/team' ? (
+            <TeamPage onNavigate={navigate} />
+          ) : route === '/about' ? (
+            <AboutPage onNavigate={navigate} />
+          ) : (
+            <>
+              <Hero
+                onNavigate={navigate}
+                onSelectProject={setSelectedProject}
+              />
+              <WorkSection
+                onSelectProject={setSelectedProject}
+                onNavigate={navigate}
+              />
+              <ServicesSection />
+              <AboutSection onNavigate={navigate} />
+              <ContactSection />
+            </>
+          )}
+        </main>
+        <Footer onNavigate={navigate} />
+        <CaseStudyModal
+          study={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          onNavigate={setSelectedProject}
+          onNavigateRoute={navigate}
+        />
+      </div>
+    </MotionConfig>
   );
 }

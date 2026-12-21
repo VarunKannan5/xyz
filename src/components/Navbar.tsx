@@ -4,21 +4,25 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { SITE } from '../data/site';
 import type { Theme } from '../hooks/useTheme';
+import type { AppRoute } from '../hooks/useRoute';
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Work', to: '/#work' },
-  { label: 'Services', to: '/services' },
-  { label: 'About', to: '/#about' },
-  { label: 'Contact', to: '/start-project' },
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Team', href: '/team' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 interface NavbarProps {
   theme: Theme;
   onToggleTheme: () => void;
+  currentRoute: AppRoute;
+  onNavigate: (to: string) => void;
 }
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname, hash } = useLocation();
@@ -63,10 +67,15 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         borderColor: scrolled || isServicesPage ? 'var(--border-line)' : 'transparent',
       }}
     >
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
         {/* Wordmark */}
-        <Link
-          to="/"
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            setMenuOpen(false);
+            onNavigate('/');
+          }}
           className="group flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[var(--ink-primary)]"
           aria-label={`${SITE.name} home`}
         >
@@ -81,37 +90,35 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary">
           {NAV_LINKS.map((link) => {
-            const active = isLinkActive(link.to);
+            const isActive =
+              (link.href === '/' && currentRoute === '/') ||
+              (link.href === '/work' && currentRoute === '/work') ||
+              (link.href === '/team' && currentRoute === '/team') ||
+              (link.href === '/about' && currentRoute === '/about');
             return (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`relative py-1 text-[13.5px] font-medium transition-colors duration-200 ${
-                  active
-                    ? 'text-[var(--accent-text)]'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--accent-text)]'
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(link.href);
+                }}
+                className={`text-[13.5px] font-medium transition-colors duration-200 hover:text-[var(--accent-text)] ${
+                  isActive
+                    ? 'text-[var(--accent-text)] underline decoration-[var(--neon-green)] decoration-2 underline-offset-8'
+                    : 'text-[var(--ink-muted)]'
                 }`}
               >
-                <span>{link.label}</span>
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full"
-                    style={{
-                      backgroundColor: 'var(--accent-text)',
-                      boxShadow: isDark ? '0 0 8px rgba(57, 255, 20, 0.7)' : 'none',
-                    }}
-                  />
-                )}
-              </Link>
+                {link.label}
+              </a>
             );
           })}
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -135,8 +142,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             )}
           </button>
 
-          <Link
-            to="/start-project"
+          <a
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/#contact');
+            }}
             className="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium"
           >
             <span>Start a project</span>
@@ -145,7 +156,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -180,14 +191,18 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-18 bottom-0 z-50 border-t border-[var(--border-line)] bg-[var(--bg-page)] px-6 py-10 md:hidden"
+            className="fixed inset-x-0 top-18 bottom-0 z-50 border-t border-[var(--border-line)] bg-[var(--bg-page)] px-6 py-10 lg:hidden"
           >
             <nav className="flex flex-col divide-y divide-[var(--border-line)]" aria-label="Mobile">
               {NAV_LINKS.map((link, idx) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={() => setMenuOpen(false)}
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMenuOpen(false);
+                    onNavigate(link.href);
+                  }}
                   className="flex items-baseline justify-between py-5 text-2xl font-medium tracking-tight text-[var(--ink-primary)]"
                 >
                   <span>{link.label}</span>
@@ -197,9 +212,13 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             </nav>
 
             <div className="mt-10 space-y-4">
-              <Link
-                to="/start-project"
-                onClick={() => setMenuOpen(false)}
+              <a
+                href="/#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  onNavigate('/#contact');
+                }}
                 className="btn-primary flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium"
               >
                 <span>Start a project</span>
