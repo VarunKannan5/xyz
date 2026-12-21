@@ -52,7 +52,7 @@ export function ContactSection() {
       className="scroll-mt-20 border-t border-[var(--border-line)] py-20 sm:py-28"
       style={{ backgroundColor: 'var(--bg-contact-tint)' }}
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Info Column */}
           <div className="flex flex-col justify-between gap-10 lg:col-span-5">
