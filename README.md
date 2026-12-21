@@ -1,4 +1,14 @@
 git clone https://github.com/VarunKannan5/xyz
 
 
-git commit -m "Initial commit: Premium corporate portfolio website"
+//pull//
+git checkout ranjith
+git pull origin YOUR_BRANCH
+
+
+//push//
+git add .
+git commit -m "Describe your changes"
+git push origin YOUR_BRANCH
+
+
