@@ -1,12 +1,16 @@
 import { ArrowUp } from 'lucide-react';
 import { SITE } from '../data/site';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (to: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-[var(--border-line)] bg-[var(--bg-page)] py-14 sm:py-16">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
@@ -21,16 +25,64 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-[13.5px] text-[var(--ink-muted)]">
-            <a href="#work" className="transition-colors hover:text-[var(--accent-text)]">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/');
+              }}
+              className="transition-colors hover:text-[var(--accent-text)]"
+            >
+              Home
+            </a>
+            <a
+              href="/work"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/work');
+              }}
+              className="transition-colors hover:text-[var(--accent-text)]"
+            >
               Work
             </a>
-            <a href="#services" className="transition-colors hover:text-[var(--accent-text)]">
+            <a
+              href="/#services"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/#services');
+              }}
+              className="transition-colors hover:text-[var(--accent-text)]"
+            >
               Services
             </a>
-            <a href="#about" className="transition-colors hover:text-[var(--accent-text)]">
+            <a
+              href="/team"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/team');
+              }}
+              className="transition-colors hover:text-[var(--accent-text)]"
+            >
+              Team
+            </a>
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/about');
+              }}
+              className="transition-colors hover:text-[var(--accent-text)]"
+            >
               About
             </a>
-            <a href="#contact" className="transition-colors hover:text-[var(--accent-text)]">
+            <a
+              href="/#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/#contact');
+              }}
+              className="transition-colors hover:text-[var(--accent-text)]"
+            >
               Contact
             </a>
           </div>
@@ -56,13 +108,14 @@ export function Footer() {
             </div>
           </div>
 
-          <a
-            href="#top"
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--ink-muted)] transition-colors hover:text-[var(--accent-text)]"
           >
             <span>Back to top</span>
             <ArrowUp className="h-3.5 w-3.5" />
-          </a>
+          </button>
         </div>
       </div>
     </footer>

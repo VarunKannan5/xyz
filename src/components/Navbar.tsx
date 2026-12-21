@@ -3,20 +3,25 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { SITE } from '../data/site';
 import type { Theme } from '../hooks/useTheme';
+import type { AppRoute } from '../hooks/useRoute';
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Team', href: '/team' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 interface NavbarProps {
   theme: Theme;
   onToggleTheme: () => void;
+  currentRoute: AppRoute;
+  onNavigate: (to: string) => void;
 }
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, currentRoute, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const isDark = theme === 'dark';
@@ -43,10 +48,15 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         borderColor: scrolled ? 'var(--border-line)' : 'transparent',
       }}
     >
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
         {/* Wordmark */}
         <a
-          href="#top"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            setMenuOpen(false);
+            onNavigate('/');
+          }}
           className="group flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[var(--ink-primary)]"
           aria-label={`${SITE.name} home`}
         >
@@ -61,20 +71,35 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[13.5px] font-medium text-[var(--ink-muted)] transition-colors duration-200 hover:text-[var(--accent-text)]"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary">
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              (link.href === '/' && currentRoute === '/') ||
+              (link.href === '/work' && currentRoute === '/work') ||
+              (link.href === '/team' && currentRoute === '/team') ||
+              (link.href === '/about' && currentRoute === '/about');
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(link.href);
+                }}
+                className={`text-[13.5px] font-medium transition-colors duration-200 hover:text-[var(--accent-text)] ${
+                  isActive
+                    ? 'text-[var(--accent-text)] underline decoration-[var(--neon-green)] decoration-2 underline-offset-8'
+                    : 'text-[var(--ink-muted)]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -99,7 +124,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           </button>
 
           <a
-            href="#contact"
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/#contact');
+            }}
             className="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium"
           >
             <span>Start a project</span>
@@ -108,7 +137,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -143,14 +172,18 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-18 bottom-0 z-50 border-t border-[var(--border-line)] bg-[var(--bg-page)] px-6 py-10 md:hidden"
+            className="fixed inset-x-0 top-18 bottom-0 z-50 border-t border-[var(--border-line)] bg-[var(--bg-page)] px-6 py-10 lg:hidden"
           >
             <nav className="flex flex-col divide-y divide-[var(--border-line)]" aria-label="Mobile">
               {NAV_LINKS.map((link, idx) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMenuOpen(false);
+                    onNavigate(link.href);
+                  }}
                   className="flex items-baseline justify-between py-5 text-2xl font-medium tracking-tight text-[var(--ink-primary)]"
                 >
                   <span>{link.label}</span>
@@ -161,8 +194,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
             <div className="mt-10 space-y-4">
               <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
+                href="/#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  onNavigate('/#contact');
+                }}
                 className="btn-primary flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium"
               >
                 <span>Start a project</span>

@@ -12,7 +12,7 @@ export function ServicesSection() {
       className="scroll-mt-20 border-t border-[var(--border-line)] py-20 sm:py-28"
       style={{ backgroundColor: 'var(--bg-soft-tint)' }}
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Header */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
